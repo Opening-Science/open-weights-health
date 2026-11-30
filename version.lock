@@ -1,0 +1,10 @@
+# A record of what this repository was built with. No script reads this file except CI, which takes
+# DELTALEAGUE_BASE_COMMIT from it; generate.sh of opentwin-synthea reads the version.lock of its own checkout.
+# The Synthea release is the same pin as in Opening-Science/opentwin-synthea and Opening-Science/twin-llm.
+SYNTHEA_VERSION=v4.0.0
+SYNTHEA_JAR_URL=https://github.com/synthetichealth/synthea/releases/download/v4.0.0/synthea-with-dependencies.jar
+SYNTHEA_JAR_SHA256=ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1
+# The commit of opentwin-synthea whose generate.sh made the cohort.
+OPENTWIN_SYNTHEA_COMMIT=9bb001cbc745df3f05b7a31654c8f400e6a75582
+# The commit of ilblackdragon/deltaleague the folder and its test were written and tested against.
+DELTALEAGUE_BASE_COMMIT=5b931a51f66199c9d5ce00250c6cb83e2267081d

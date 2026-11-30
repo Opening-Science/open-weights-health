@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# Synthea: the cohort is regenerated from its seeds, never committed. Nor is the JAR.
+/out/
+synthea-out/
+opentwin-synthea/
+*.jar
+
+# A Delta League checkout, model weights and raw model output do not belong here.
+deltaleague/
+workspace/
+runs/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+*.generations.jsonl
+run.json
+
+# Hidden evaluation material never belongs in a public repository.
+hidden/
+seeds/

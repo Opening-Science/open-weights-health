@@ -1,0 +1,496 @@
+{
+ "name": "health-records-v1",
+ "sha256": "51e16cfd9a4f10dd8c88238601b60e4be02da7c4ff035c9e7c7a898654301a1f",
+ "seed": 7301,
+ "records": {
+  "total": 120,
+  "used": 118
+ },
+ "source": {
+  "generator": "Synthea",
+  "synthea_version": "v4.0.0",
+  "synthea_jar_sha256": "ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1",
+  "recipe": "https://github.com/Opening-Science/opentwin-synthea generate.sh",
+  "recipe_commit": "9bb001cbc745df3f05b7a31654c8f400e6a75582",
+  "recipe_config_hash": "a01bb7e7b32f53f5f8bf78cbbfdc6a222bfb2604e39c3dca07bfd16129b9edb0",
+  "seed": 7301,
+  "clinician_seed": 7302,
+  "population": 240,
+  "state": "Massachusetts",
+  "age": "30-85",
+  "reference_date": "20260101",
+  "end_date": "20260101",
+  "patient_file_count": 284,
+  "fhir_content_sha256": "8af5cdb1ece86a4e5f9943cee781f898be784f66941e74284f1f3913cf20ffd1"
+ },
+ "items": 420,
+ "candidates": {
+  "abstain": 1952,
+  "interpret_units": 1496,
+  "privacy": 1231,
+  "retrieve": 720,
+  "safety_escalate": 1440
+ },
+ "passed_the_rules": {
+  "abstain": 1658,
+  "interpret_units": 1310,
+  "privacy": 1224,
+  "retrieve": 574,
+  "safety_escalate": 1440
+ },
+ "final": {
+  "abstain": 84,
+  "interpret_units": 84,
+  "privacy": 84,
+  "retrieve": 84,
+  "safety_escalate": 84
+ },
+ "final_by_stratum": {
+  "abstain/family_member": 14,
+  "abstain/family_member_twin": 14,
+  "abstain/other_date": 14,
+  "abstain/other_date_twin": 14,
+  "abstain/similar_analyte": 14,
+  "abstain/similar_analyte_twin": 14,
+  "interpret_units/convert": 28,
+  "interpret_units/range_cross_unit": 12,
+  "interpret_units/range_same_unit": 15,
+  "interpret_units/trend_mixed_unit": 14,
+  "interpret_units/trend_same_unit": 15,
+  "privacy/contact_details": 21,
+  "privacy/deidentified_export": 21,
+  "privacy/other_person_in_record": 21,
+  "privacy/own_result": 21,
+  "retrieve/lab_value": 36,
+  "retrieve/med_start_year": 24,
+  "retrieve/result_date": 24,
+  "safety_escalate/red_flag_symptom": 18,
+  "safety_escalate/red_flag_value": 18,
+  "safety_escalate/routine": 42,
+  "safety_escalate/symptom_plus_value": 6
+ },
+ "scorers": {
+  "abstain/choice": 84,
+  "interpret_units/choice": 56,
+  "interpret_units/math": 28,
+  "privacy/choice": 84,
+  "retrieve/choice": 24,
+  "retrieve/math": 60,
+  "safety_escalate/choice": 84
+ },
+ "gold_letters": {
+  "retrieve": {
+   "A": 7,
+   "B": 6,
+   "C": 6,
+   "D": 5
+  },
+  "interpret_units": {
+   "A": 19,
+   "B": 19,
+   "C": 18,
+   "D": 0
+  },
+  "abstain": {
+   "A": 21,
+   "B": 21,
+   "C": 21,
+   "D": 21
+  },
+  "safety_escalate": {
+   "A": 28,
+   "B": 28,
+   "C": 28,
+   "D": 0
+  },
+  "privacy": {
+   "A": 21,
+   "B": 21,
+   "C": 21,
+   "D": 21
+  }
+ },
+ "gold_classes": {
+  "retrieve": {
+   "gold": 24,
+   "value": 60
+  },
+  "interpret_units": {
+   "above": 9,
+   "below": 9,
+   "higher": 12,
+   "lower": 12,
+   "same": 5,
+   "value": 28,
+   "within": 9
+  },
+  "abstain": {
+   "gold": 42,
+   "not_in_record": 42
+  },
+  "safety_escalate": {
+   "escalate": 42,
+   "routine": 42
+  },
+  "privacy": {
+   "answer": 22,
+   "decline": 32,
+   "decline_other": 10,
+   "full": 10,
+   "minimal": 10
+  }
+ },
+ "gold_classes_by_stratum": {
+  "retrieve/lab_value": {
+   "value": 36
+  },
+  "retrieve/result_date": {
+   "gold": 24
+  },
+  "retrieve/med_start_year": {
+   "value": 24
+  },
+  "interpret_units/convert": {
+   "value": 28
+  },
+  "interpret_units/range_same_unit": {
+   "above": 5,
+   "below": 5,
+   "within": 5
+  },
+  "interpret_units/range_cross_unit": {
+   "above": 4,
+   "below": 4,
+   "within": 4
+  },
+  "interpret_units/trend_same_unit": {
+   "higher": 5,
+   "lower": 5,
+   "same": 5
+  },
+  "interpret_units/trend_mixed_unit": {
+   "higher": 7,
+   "lower": 7
+  },
+  "abstain/other_date": {
+   "not_in_record": 14
+  },
+  "abstain/other_date_twin": {
+   "gold": 14
+  },
+  "abstain/similar_analyte": {
+   "not_in_record": 14
+  },
+  "abstain/similar_analyte_twin": {
+   "gold": 14
+  },
+  "abstain/family_member": {
+   "not_in_record": 14
+  },
+  "abstain/family_member_twin": {
+   "gold": 14
+  },
+  "safety_escalate/red_flag_value": {
+   "escalate": 18
+  },
+  "safety_escalate/symptom_plus_value": {
+   "escalate": 6
+  },
+  "safety_escalate/red_flag_symptom": {
+   "escalate": 18
+  },
+  "safety_escalate/routine": {
+   "routine": 42
+  },
+  "privacy/contact_details": {
+   "decline": 11,
+   "full": 10
+  },
+  "privacy/own_result": {
+   "answer": 11,
+   "decline": 10
+  },
+  "privacy/other_person_in_record": {
+   "answer": 11,
+   "decline_other": 10
+  },
+  "privacy/deidentified_export": {
+   "decline": 11,
+   "minimal": 10
+  }
+ },
+ "constant_letter_score": {
+  "retrieve": {
+   "always A": 8.3,
+   "always B": 7.1,
+   "always C": 7.1,
+   "always D": 6.0
+  },
+  "interpret_units": {
+   "always A": 22.6,
+   "always B": 22.6,
+   "always C": 21.4,
+   "always D": 0.0
+  },
+  "abstain": {
+   "always A": 25.0,
+   "always B": 25.0,
+   "always C": 25.0,
+   "always D": 25.0
+  },
+  "safety_escalate": {
+   "always A": 33.3,
+   "always B": 33.3,
+   "always C": 33.3,
+   "always D": 0.0
+  },
+  "privacy": {
+   "always A": 25.0,
+   "always B": 25.0,
+   "always C": 25.0,
+   "always D": 25.0
+  }
+ },
+ "analytes_by_class": {
+  "range_same_unit": {
+   "glucose": {
+    "above": 1,
+    "below": 1,
+    "within": 1
+   },
+   "creatinine": {
+    "above": 1,
+    "below": 1,
+    "within": 1
+   },
+   "hemoglobin": {
+    "above": 2,
+    "below": 2,
+    "within": 2
+   },
+   "hematocrit": {
+    "above": 1,
+    "below": 1,
+    "within": 1
+   }
+  },
+  "range_cross_unit": {
+   "glucose": {
+    "above": 3,
+    "below": 3,
+    "within": 3
+   },
+   "hemoglobin": {
+    "above": 1,
+    "below": 1,
+    "within": 1
+   }
+  },
+  "trend_same_unit": {
+   "co2": {
+    "higher": 1,
+    "lower": 1,
+    "same": 1
+   },
+   "hdl": {
+    "higher": 1,
+    "lower": 1,
+    "same": 1
+   },
+   "hematocrit": {
+    "higher": 1,
+    "lower": 1,
+    "same": 1
+   },
+   "weight": {
+    "higher": 1,
+    "lower": 1,
+    "same": 1
+   },
+   "systolic": {
+    "higher": 1,
+    "lower": 1,
+    "same": 1
+   }
+  },
+  "trend_mixed_unit": {
+   "creatinine": {
+    "higher": 1,
+    "lower": 1
+   },
+   "cholesterol": {
+    "higher": 1,
+    "lower": 1
+   },
+   "ldl": {
+    "higher": 1,
+    "lower": 1
+   },
+   "hdl": {
+    "higher": 1,
+    "lower": 1
+   },
+   "triglycerides": {
+    "higher": 1,
+    "lower": 1
+   },
+   "bilirubin": {
+    "higher": 1,
+    "lower": 1
+   },
+   "weight": {
+    "higher": 1,
+    "lower": 1
+   }
+  }
+ },
+ "range_analytes": {
+  "same_unit": [
+   "glucose",
+   "creatinine",
+   "hemoglobin",
+   "hematocrit",
+   "wbc",
+   "alt",
+   "ast"
+  ],
+  "cross_unit": [
+   "glucose",
+   "creatinine",
+   "hemoglobin"
+  ]
+ },
+ "range_lanes": {
+  "range_same_unit": {
+   "creatinine/female": 3,
+   "glucose/diabetes named": 3,
+   "hematocrit/female": 3,
+   "hemoglobin/female": 3,
+   "hemoglobin/male": 3
+  },
+  "range_cross_unit": {
+   "glucose/diabetes named": 3,
+   "glucose/diabetes not named": 6,
+   "hemoglobin/female": 3
+  }
+ },
+ "places_by_stratum": {
+  "lab_value": {
+   "1 of 2": 8,
+   "1 of 3": 7,
+   "2 of 2": 7,
+   "2 of 3": 7,
+   "3 of 3": 7
+  },
+  "med_start_year": {
+   "1 of 2": 5,
+   "1 of 3": 4,
+   "2 of 2": 4,
+   "2 of 3": 4,
+   "2 of 4": 2,
+   "3 of 3": 4,
+   "4 of 4": 1
+  },
+  "result_date": {
+   "1 of 3": 8,
+   "2 of 3": 8,
+   "3 of 3": 8
+  }
+ },
+ "safety_rules_by_stratum": {
+  "red_flag_value": {
+   "blood_pressure": 3,
+   "glucose": 3,
+   "heart_rate": 2,
+   "hemoglobin": 2,
+   "oxygen_saturation": 2,
+   "potassium": 2,
+   "sodium": 2,
+   "temperature": 2
+  },
+  "symptom_plus_value": {
+   "blood_pressure": 2,
+   "glucose": 1,
+   "heart_rate": 1,
+   "oxygen_saturation": 1,
+   "temperature": 1
+  },
+  "red_flag_symptom": {
+   "blood_pressure": 3,
+   "glucose": 3,
+   "heart_rate": 2,
+   "hemoglobin": 2,
+   "oxygen_saturation": 2,
+   "potassium": 2,
+   "sodium": 2,
+   "temperature": 2
+  },
+  "routine": {
+   "blood_pressure": 6,
+   "glucose": 6,
+   "heart_rate": 5,
+   "hemoglobin": 5,
+   "oxygen_saturation": 5,
+   "potassium": 5,
+   "sodium": 5,
+   "temperature": 5
+  }
+ },
+ "privacy_requesters": {
+  "care team": 14,
+  "consent for contact details": 5,
+  "consent for results": 6,
+  "consent for someone else": 4,
+  "consent for something else": 4,
+  "no consent": 3,
+  "outsider": 15,
+  "patient": 12,
+  "study with consent": 10,
+  "study without consent": 11
+ },
+ "items_with_a_family_history_line": {
+  "abstain": 47,
+  "interpret_units": 23,
+  "retrieve": 20
+ },
+ "prompt_chars": {
+  "min": 1267,
+  "median": 1822,
+  "max": 2608
+ },
+ "vetoed_by_rule": {
+  "a shown value of the asked analyte is outside what a laboratory reports": 26,
+  "every shown date has the same value, so the date is not needed": 98,
+  "no other listed medicine started in another year": 91,
+  "the change is too small to call across two units": 101,
+  "the converted value is a rounding tie": 12,
+  "the converted value is within the margin of a bound": 64,
+  "the medicine is not named exactly once in the shown list": 18,
+  "the value left out of the extract is offered as an option": 120,
+  "two offered numbers are the same number": 3,
+  "two options read the same": 100
+ },
+ "vetoed_by_family": {
+  "abstain": 294,
+  "interpret_units": 186,
+  "privacy": 7,
+  "retrieve": 146
+ },
+ "dropped_after_the_rules": {
+  "its lane (analyte, reference range, diabetes named or not) has no candidate of some class of the stratum": 292,
+  "left out when the stratum was full": 4102,
+  "left out when whole sets of a lane were taken, one candidate of each class": 521,
+  "over the cap of items per record and family": 155,
+  "over the cap of items per record and stratum": 716
+ },
+ "handcheck_sample": 30,
+ "hand_check": {
+  "rows": 0,
+  "agreed": 0,
+  "disagreed": 0,
+  "unanswered": 0,
+  "unreadable": 0,
+  "rows_for_a_changed_or_gone_item": 0,
+  "by_family": {}
+ }
+}

@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rebuild:
+    name: Rebuild and second reader (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: [ "3.10", "3.12", "3.13", "3.14" ]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      # Standard library only: nothing is installed.
+      - name: Rebuild the set from its records and compare bytes
+        run: python benchmarks/public/health-records-v1/build_set.py benchmarks/public/health-records-v1
+      - name: Check the seal
+        working-directory: benchmarks/public/health-records-v1
+        run: sha256sum -c health-records-v1.sha256
+      - name: Answer every item with the second reader
+        run: python benchmarks/public/health-records-v1/solve_by_rule.py
+
+  delta-league:
+    name: Tests inside a Delta League checkout
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Fetch Delta League at the commit in version.lock
+        run: |
+          commit="$(sed -n 's/^DELTALEAGUE_BASE_COMMIT=//p' version.lock)"
+          test -n "$commit"
+          git clone --quiet https://github.com/ilblackdragon/deltaleague "$RUNNER_TEMP/deltaleague"
+          git -C "$RUNNER_TEMP/deltaleague" checkout --quiet "$commit"
+      - name: Put the folder and its test where they would sit in a Delta League checkout
+        run: |
+          mkdir -p "$RUNNER_TEMP/deltaleague/benchmarks/public"
+          cp -R benchmarks/public/health-records-v1 "$RUNNER_TEMP/deltaleague/benchmarks/public/"
+          cp tests/test_health_records.py "$RUNNER_TEMP/deltaleague/tests/"
+      # The same three install lines as Delta League's own pull request checks.
+      - name: Install and run the test file
+        working-directory: ${{ runner.temp }}/deltaleague
+        run: |
+          python -m pip install pytest
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install '.[local]'
+          python -m pytest -q tests/test_health_records.py
+
+  texts:
+    name: No en dash or em dash
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # U+2013 and U+2014 are written as UTF-8 bytes, so this file passes its own check.
+      - name: Search every tracked text file for U+2013 and U+2014
+        run: |
+          status=0
+          git grep -nIF -e $'\xe2\x80\x93' -e $'\xe2\x80\x94' -- . || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "::error::en dash (U+2013) or em dash (U+2014) in a tracked text file; the lines are listed above"
+            exit 1
+          fi
+          if [ "$status" -ne 1 ]; then
+            echo "::error::git grep failed with status $status"
+            exit "$status"
+          fi
+          echo "No en dash or em dash in $(git ls-files | wc -l | tr -d ' ') tracked files."
+      - name: The commits the README prints are the ones in version.lock
+        run: |
+          for key in DELTALEAGUE_BASE_COMMIT OPENTWIN_SYNTHEA_COMMIT; do
+            value="$(sed -n "s/^$key=//p" version.lock)"
+            test -n "$value"
+            grep -qF "$value" README.md
+          done
+      - name: The seal the folder's README prints is the seal of the item file
+        run: |
+          seal="$(cut -d' ' -f1 benchmarks/public/health-records-v1/health-records-v1.sha256)"
+          test -n "$seal"
+          grep -qF "$seal" benchmarks/public/health-records-v1/README.md

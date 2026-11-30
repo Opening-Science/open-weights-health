@@ -1,0 +1,49 @@
+open-weights-health
+Copyright (c) 2026 Open Science Foundation (Opening Science)
+
+The code in this repository is licensed under the MIT License (see LICENSE). The data and the text are
+licensed under the Creative Commons Attribution 4.0 International licence
+(https://creativecommons.org/licenses/by/4.0/). Suggested credit: "health-records-v1, Open Science
+Foundation, CC BY 4.0". These terms cover the foundation's own work. What follows keeps its own terms.
+
+Who made what. The builder, the tools, the tests and the texts of this repository were written with an
+AI coding agent (Claude Code) for the Open Science Foundation and reviewed by further AI
+reviewers. No person has read the items yet, and no clinician has reviewed the reference ranges or the
+safety table.
+
+Synthea. Every patient record in this repository is synthetic, generated with Synthea v4.0.0 by The MITRE
+Corporation, licensed under the Apache License 2.0 (https://github.com/synthetichealth/synthea). The
+Synthea JAR is not distributed with this repository; the recipe downloads it from Synthea's release page
+and checks its SHA-256. The cohort recipe is generate.sh of Opening-Science/opentwin-synthea (MIT). It is
+used from a checkout and not copied here.
+
+LOINC. This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief
+Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available
+at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark
+of Regenstrief Institute, Inc.
+
+RxNorm. Medicine names are RxNorm names as Synthea writes them. This product uses publicly available data
+courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of
+Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this
+or any other product. The names are those of Synthea v4.0.0 and do not reflect the most current data
+available from NLM.
+
+SNOMED CT. Condition names, most allergy names and visit types are SNOMED CT terms as Synthea writes
+them. SNOMED CT is owned by SNOMED International. They are in this repository only because Synthea's
+output carries them, for research and non-profit use. No SNOMED CT identifier is kept. The foundation
+grants no right in the terms, and whoever uses them has to meet SNOMED International's terms;
+benchmarks/public/health-records-v1/NOTICE.md says more.
+
+UCUM. config.json lists a few unit codes of the Unified Code for Units of Measure, copyright Regenstrief
+Institute, Inc.; https://ucum.org/license.
+
+Another proposal. Parts of breakdown.py, ask_model.py and build_set.py in
+benchmarks/public/health-records-v1/ and of tests/test_health_records.py are adapted from
+evidence-verdicts-v1, pull request 98 to github.com/ilblackdragon/deltaleague, Copyright (c) 2026 the
+Priced In authors, used under the MIT License. The notice and the licence text are in
+benchmarks/public/health-records-v1/NOTICE.md.
+
+Delta League. benchmarks/public/health-records-v1/ and tests/test_health_records.py were written for a
+proposal to Delta League (github.com/ilblackdragon/deltaleague) and are laid out as they would sit in
+that repository. They call that repository's package and its test fixtures and hold none of its code; the
+stand-in model in the test file is written here, to the interface the package calls.

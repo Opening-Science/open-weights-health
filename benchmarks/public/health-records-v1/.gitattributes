@@ -1,0 +1,2 @@
+# Checkouts keep LF line endings, because the item file is sealed by a checksum of its bytes.
+* text eol=lf
