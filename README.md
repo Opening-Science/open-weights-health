@@ -1,5 +1,8 @@
 # open-weights-health
 
+[![CI](https://github.com/Opening-Science/open-weights-health/actions/workflows/ci.yml/badge.svg)](https://github.com/Opening-Science/open-weights-health/actions/workflows/ci.yml)
+[![Licence: MIT and CC BY 4.0](https://img.shields.io/badge/licence-MIT%20%2B%20CC%20BY%204.0-blue)](#licence)
+
 `health-records-v1` is a set of 420 questions about the records of synthetic patients (120
 records, 118 of them asked about). Each question checks one thing a small open-weight language
 model should do with a health record: find a value, work with its unit, say when a result is not
@@ -119,10 +122,21 @@ from TwinLLM and copies none of its code, and it differs from it: TwinLLM gives 
 with units and dates through query tools and never a record, while this set prints a record
 extract in the prompt. TwinLLM pins the same Synthea JAR.
 
+## Where to start
+
+New here? Two small issues are a good first step:
+
+- [#2](https://github.com/Opening-Science/open-weights-health/issues/2): read 10 `interpret_units` items and report any wrong label.
+- [#3](https://github.com/Opening-Science/open-weights-health/issues/3): rebuild `records.json` on a second machine.
+
+The first needs only a careful read. The second needs bash, curl, Java 21 and about 1.5 GB of
+disk, as [Check it yourself](#check-it-yourself) says. Say in the issue that you are taking it.
+
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). A wrong label, a question that can be read two ways, or a
-shortcut that answers items without reading the record are the reports that help most. Report a
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). A wrong
+label, a question that can be read two ways, or a shortcut that answers items without reading the
+record are the reports that help most; the issue forms ask for what a maintainer needs. Report a
 security problem, or anything that looks like real personal data, as [SECURITY.md](SECURITY.md)
 says.
 

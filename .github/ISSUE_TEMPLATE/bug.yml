@@ -1,0 +1,40 @@
+name: Bug
+description: A script, a test or a reproduce command that does not do what the README says.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a wrong label or a question that reads two ways, use the other form.
+        For a security problem, or anything that looks like real personal data, follow SECURITY.md instead of opening an issue.
+  - type: textarea
+    id: command
+    attributes:
+      label: What you ran
+      description: The command, from the repository root.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The output or the error. Trim it to the lines that matter.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: System
+      description: Operating system, `python --version`, and the commit (`git rev-parse --short HEAD`).
+      placeholder: Ubuntu 24.04, Python 3.12.7, de76f30
+    validations:
+      required: true

@@ -1,0 +1,64 @@
+name: Wrong label or a question that reads two ways
+description: An item whose expected answer is wrong, or whose question can fairly be read in more than one way.
+title: "Item: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This is the report that helps most here.
+        Every record in this repository is synthetic. Quote from the item file only; never paste real health data.
+  - type: input
+    id: item
+    attributes:
+      label: Item id
+      description: The `id` of the item in `health-records-v1.json`. Add more ids on new lines below if several items share the problem.
+      placeholder: interpret_units.0123456789ab
+    validations:
+      required: true
+  - type: dropdown
+    id: family
+    attributes:
+      label: Family
+      options:
+        - retrieve
+        - interpret_units
+        - abstain
+        - safety_escalate
+        - privacy
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - The expected answer is wrong
+        - The question can be read two ways
+        - The item can be answered without reading the record
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: reading
+    attributes:
+      label: Your reading
+      description: The answer you would give, and why. For a question that reads two ways, give both readings and the answer each one leads to.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Where in the record
+      description: The lines of the extract, the unit or the reference range your reading rests on.
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional. A change goes in `config.json` or `build_set.py`, never in the item file by hand.
+  - type: checkboxes
+    id: synthetic
+    attributes:
+      label: Data
+      options:
+        - label: I have quoted only synthetic material from this repository.
+          required: true

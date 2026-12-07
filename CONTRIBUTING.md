@@ -6,6 +6,8 @@
 2. Branch from `main` as `<issue-number>-<slug>`, for example `12-reproduce-command`.
 3. One concern per pull request. Fill in the template: What, Behaviour, How tested, Closes #n.
 4. Sign your commits (`git commit -S`); `main` accepts signed commits only.
+   Commits and pull requests carry no AI attribution lines: no `Co-authored-by` for an AI tool
+   and no "generated with" footer.
 5. Before you push, from the repository root:
 
    ```bash

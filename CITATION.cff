@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+type: dataset
+title: "health-records-v1: questions on synthetic patient records for small open-weight language models"
+abstract: >-
+  420 questions about the records of 120 synthetic patients made by the Synthea simulator.
+  Each question checks one thing a small open-weight language model should do with a health
+  record: find a value, work with its unit, say when a result is not there, send a clear red
+  flag to care, or keep to stated privacy rules. A draft, for research on language models only;
+  not clinically validated and not medical advice.
+authors:
+  - name: "Open Science Foundation (Opening Science)"
+    website: "https://github.com/Opening-Science"
+repository-code: "https://github.com/Opening-Science/open-weights-health"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - benchmark
+  - synthetic data
+  - health records
+  - language models
+  - Synthea
